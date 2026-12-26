@@ -1,0 +1,15 @@
+// The sounds of the kitchen, made on the spot: no files. Quiet on purpose.
+export function makeSound(on) {
+  let A = null, out, noise, loops = {}; const wake = () => { if (A || !on) return A; try { A = new AudioContext(); } catch { return null; } out = A.createGain(); out.gain.value = 0.5; out.connect(A.destination); noise = A.createBuffer(1, A.sampleRate * 2, A.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return A; };
+  const tone = (f, t, v, at = 0, type = 'sine') => { const o = A.createOscillator(), g = A.createGain(), n = A.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(v, n + 0.006); g.gain.exponentialRampToValueAtTime(1e-4, n + t); o.connect(g).connect(out); o.start(n); o.stop(n + t + 0.05); };
+  const puff = (f, q, t, v, at = 0) => { const s = A.createBufferSource(), b = A.createBiquadFilter(), g = A.createGain(), n = A.currentTime + at; s.buffer = noise; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(1e-4, n + t); s.connect(b).connect(g).connect(out); s.start(n, Math.random()); s.stop(n + t + 0.05); };
+  const say = { put: () => { tone(150, 0.12, 0.22); puff(900, 1, 0.05, 0.1); }, take: () => puff(1800, 1.2, 0.07, 0.1), tap: () => { tone(420, 0.06, 0.08); }, crack: () => { puff(3200, 2, 0.05, 0.3); puff(1500, 1, 0.09, 0.15, 0.04); }, click: () => { puff(2600, 3, 0.03, 0.25); tone(900, 0.03, 0.04); }, door: () => { puff(240, 1, 0.25, 0.25); tone(90, 0.2, 0.12); }, bell: () => { tone(2093, 1.3, 0.14); tone(4190, 0.8, 0.05); tone(5600, 0.4, 0.02); }, knock: () => { for (const t of [0, 0.2, 0.42]) { tone(170, 0.09, 0.35, t); puff(500, 1, 0.06, 0.25, t); } }, no: () => tone(196, 0.14, 0.09, 0, 'triangle'), good: () => { tone(660, 0.5, 0.08); tone(880, 0.7, 0.07, 0.12); }, done: () => { tone(523, 0.5, 0.07); tone(659, 0.6, 0.07, 0.09); tone(784, 0.9, 0.08, 0.18); }, enough: () => { tone(988, 0.28, 0.07); tone(1319, 0.35, 0.05, 0.06); }, step: () => puff(320, 1.4, 0.07, 0.07), cut: () => puff(2200, 0.8, 0.22, 0.12) };
+  const LOOP = { pour: [2400, 0.8, 0.055], wet: [700, 1.4, 0.09], whisk: [1500, 0.7, 0.05], mixer: [190, 3, 0.35], fire: [420, 0.6, 0.03], sizzle: [5200, 0.8, 0.018], water: [1300, 0.5, 0.09], roll: [260, 1, 0.12] };
+  return {
+    play(k) { if (wake()) say[k]?.(); }, get on() { return on; }, set on(x) { on = x; if (out) out.gain.value = x ? 0.5 : 0; if (x) wake(); },
+    hold(k, v = 1) {   // a sound that lasts as long as someone does the thing
+      if (!A || !on) return; let l = loops[k]; if (!l) { if (!v) return; const [f, q] = LOOP[k], s = A.createBufferSource(), b = A.createBiquadFilter(), g = A.createGain(); s.buffer = noise; s.loop = true; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.value = 0; s.connect(b).connect(g).connect(out); s.start(); l = loops[k] = g; } l.gain.setTargetAtTime(v * LOOP[k][2], A.currentTime, 0.05);
+    },
+    hush() { for (const k in loops) loops[k].gain.setTargetAtTime(0, A.currentTime, 0.05); },
+  };
+}
