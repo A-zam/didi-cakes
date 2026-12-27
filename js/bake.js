@@ -133,6 +133,7 @@ async function boot() {
     if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [pic] })) { try { await navigator.share({ files: [pic], text }); } catch (e) { if (e.name !== 'AbortError') { save(url, pic.name); report('saved'); } } return; }
     save(url, pic.name); open(`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(text)}`, '_blank', 'noopener'); report('linked');
   }
+  $('#telegram').addEventListener('click', (e) => { e.currentTarget.href = `https://t.me/share/url?url=${encodeURIComponent(link().split('#')[0])}&text=${encodeURIComponent(boast())}`; report('sentTo'); });   // a plain link, so a phone opens the app itself; without the cake's code, 700 characters that Telegram would show in full
   $('#savepic').addEventListener('click', () => { save(jpeg(), `${file()}.jpg`); report('saved'); });
   $('#copylink').addEventListener('click', async () => { await pack(); report(await copy(link()) ? 'copied' : 'notCopied'); if (!$('#told').textContent.length) return; });
   const TYPE = window.MediaRecorder && ['video/mp4;codecs=avc1.42E028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t)), canFilm = !!TYPE && !!card.captureStream;

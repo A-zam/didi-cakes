@@ -99,22 +99,25 @@ export const STOPS = [0, 30, 60, 90, 120, 150, 180, 210, 276], FINALE = 276, LOO
 export const BAKE = {
   uz: {
     begin: 'Boshlash',
-    cakeName: 'Nom bering', yourName: 'Ismingiz', cut: 'Bir bo‘lak kesish', closeCut: 'Bo‘lakni qaytarish', share: 'LinkedIn’da ulashish', savePic: 'Rasmni saqlash', saveFilm: 'Videoni saqlash', copyLink: 'Havolani nusxalash', anew: 'Yana pishirish', real: 'Haqiqiysini xohlaysizmi?', realGo: 'Didi tortlari',
+    cakeName: 'Nom bering', yourName: 'Ismingiz', cut: 'Bir bo‘lak kesish', closeCut: 'Bo‘lakni qaytarish', share: 'Ulashish:', savePic: 'Rasmni saqlash', saveFilm: 'Videoni saqlash', copyLink: 'Havolani nusxalash', anew: 'Yana pishirish', real: 'Haqiqiysini xohlaysizmi?', realGo: 'Didi tortlari',
     mine: 'Birinchi tortim', madeBy: '{by} {secs} soniyada pishirdi', madeIn: '{secs} soniyada pishirildi', yours: 'Endi siz pishiring', replay: 'Yana ko‘rish', cardFoot: 'O‘zingiz pishiring, Didi Cakes',
+    sentTo: 'Telegram ochildi. Rasmni ham yuborish uchun uni saqlang.',
     linked: 'Rasm saqlandi, LinkedIn yangi oynada ochildi. Rasmni postga qo‘shing.', saved: 'Rasm saqlandi.', copied: 'Havoladan nusxa olindi.', notCopied: 'Nusxa olinmadi. Rasmni saqlab ko‘ring.', filming: 'Video olinmoqda, taxminan 20 soniya. Shu oynada qoling.', filmSaved: 'Video saqlandi.', filmLost: 'Video oxiriga yetmadi. Qaytadan urinib, shu oynada qoling.',
     turn: 'Endi navbat sizga:',
   },
   ru: {
     begin: 'Начать',
-    cakeName: 'Придумайте название', yourName: 'Ваше имя', cut: 'Отрезать кусочек', closeCut: 'Вернуть кусочек', share: 'Поделиться в LinkedIn', savePic: 'Сохранить фото', saveFilm: 'Сохранить видео', copyLink: 'Скопировать ссылку', anew: 'Испечь ещё', real: 'Хотите настоящий?', realGo: 'Торты Didi',
+    cakeName: 'Придумайте название', yourName: 'Ваше имя', cut: 'Отрезать кусочек', closeCut: 'Вернуть кусочек', share: 'Поделиться:', savePic: 'Сохранить фото', saveFilm: 'Сохранить видео', copyLink: 'Скопировать ссылку', anew: 'Испечь ещё', real: 'Хотите настоящий?', realGo: 'Торты Didi',
     mine: 'Мой первый торт', madeBy: '{by}, испечено за {secs} сек.', madeIn: 'Испечено за {secs} сек.', yours: 'Испечь свой', replay: 'Посмотреть ещё раз', cardFoot: 'Испеките свой, Didi Cakes',
+    sentTo: 'Telegram открыт. Чтобы отправить и фото, сохраните его.',
     linked: 'Фото сохранено, LinkedIn открыт в новой вкладке. Добавьте фото к посту.', saved: 'Фото сохранено.', copied: 'Ссылка скопирована.', notCopied: 'Скопировать не вышло. Попробуйте сохранить фото.', filming: 'Снимаем видео, около 20 секунд. Не уходите с этой вкладки.', filmSaved: 'Видео сохранено.', filmLost: 'Видео не досняли. Попробуйте ещё раз и не уходите с вкладки.',
     turn: 'Теперь ваша очередь:',
   },
   en: {
     begin: 'Start baking',
-    cakeName: 'Give it a name', yourName: 'Your name', cut: 'Cut a slice', closeCut: 'Put the slice back', share: 'Share on LinkedIn', savePic: 'Save picture', saveFilm: 'Save video', copyLink: 'Copy link', anew: 'Bake another', real: 'Want a real one?', realGo: 'Didi’s cakes',
+    cakeName: 'Give it a name', yourName: 'Your name', cut: 'Cut a slice', closeCut: 'Put the slice back', share: 'Share on', savePic: 'Save picture', saveFilm: 'Save video', copyLink: 'Copy link', anew: 'Bake another', real: 'Want a real one?', realGo: 'Didi’s cakes',
     mine: 'My first cake', madeBy: 'Baked by {by} in {secs} seconds', madeIn: 'Baked in {secs} seconds', yours: 'Bake yours', replay: 'Watch again', cardFoot: 'Bake yours at Didi Cakes',
+    sentTo: 'Telegram is open. Save the picture to send it too.',
     linked: 'The picture is saved and LinkedIn is open in a new tab. Add the picture to your post.', saved: 'The picture is saved.', copied: 'The link is copied.', notCopied: 'The link could not be copied. Try saving the picture.', filming: 'Filming, about 20 seconds. Stay on this tab.', filmSaved: 'The video is saved.', filmLost: 'The video was cut short. Try again and stay on this tab.',
     turn: 'Your turn:',
   },
